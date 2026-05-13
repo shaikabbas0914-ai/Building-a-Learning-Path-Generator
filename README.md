@@ -1,310 +1,462 @@
-📚 Learning Path Generator AI Agent
-An AI-powered workflow built with n8n that automatically creates a personalized learning roadmap, researches resources, generates a Google Doc, and schedules learning sessions in Google Calendar.
-
-🚀 Project Overview
-This workflow automates the entire process of planning a learning journey.
-Instead of manually organizing topics, searching for resources, and scheduling study sessions, the AI Agent handles everything automatically.
-The user simply provides a learning goal like:
-
-“Create a 7-day learning plan for React starting next Monday”
-
-The workflow then:
+# 📚 Learning Path Generator AI Agent
 
 
-Creates a structured day-wise curriculum
+![n8n](https://img.shields.io/badge/n8n-Workflow%20Automation-orange?style=for-the-badge&logo=n8n)
+![Gemini](https://img.shields.io/badge/Google-Gemini%202.0-blue?style=for-the-badge&logo=google)
+![SerpAPI](https://img.shields.io/badge/SerpAPI-Web%20Research-green?style=for-the-badge)
+![Google Docs](https://img.shields.io/badge/Google%20Docs-Documentation-blue?style=for-the-badge&logo=googledocs)
+![Google Calendar](https://img.shields.io/badge/Google%20Calendar-Scheduling-red?style=for-the-badge&logo=googlecalendar)
 
+### 🚀 AI-Powered Personalized Learning Roadmap Generator
 
-Finds learning resources from the web
+Generate • Research • Document • Schedule Learning Plans Automatically
 
+</div>
 
-Generates a Google Document with the complete roadmap
+---
 
+# 📌 Project Overview
 
-Schedules learning sessions in Google Calendar
+This project is an AI-powered workflow built using :contentReference[oaicite:0]{index=0} that automatically creates personalized learning roadmaps.
 
+Instead of manually:
+- Planning study schedules
+- Searching for resources
+- Organizing documentation
+- Scheduling learning sessions
 
+the AI Agent automates the entire workflow.
 
-🧠 Features
-✅ AI-generated learning curriculum
-✅ Day-wise roadmap creation
-✅ Automatic web research using SerpAPI
-✅ Google Docs integration for documentation
-✅ Google Calendar event scheduling
-✅ Supports custom start dates
-✅ Beginner-to-advanced topic progression
+The user simply provides a prompt like:
 
-🛠️ Tech Stack
-ComponentTechnologyWorkflow Automationn8nAI ModelGoogle Gemini (gemini-2.0-flash)Web ResearchSerpAPIDocumentationGoogle Docs APISchedulingGoogle Calendar API
+```text
+Create a 7-day learning plan for React starting next Monday
+```
 
-📌 Workflow Architecture
-Chat Trigger      ↓AI Agent ├── Gemini Chat Model ├── HTTP Request (SerpAPI) ├── Google Docs (Create Document) ├── Google Docs (Update Document) └── Google Calendar (Create Event)
+The workflow then automatically:
 
-⚙️ Workflow Explanation
-1️⃣ Chat Trigger
-The workflow starts with a Chat Trigger node.
-Purpose
+✅ Creates a structured curriculum  
+✅ Researches learning resources  
+✅ Generates a Google Document  
+✅ Schedules study sessions in Google Calendar  
+
+---
+
+# 🧠 Features
+
+✨ AI-generated learning curriculum  
+✨ Day-wise roadmap generation  
+✨ Automatic web research using SerpAPI  
+✨ Google Docs integration  
+✨ Google Calendar scheduling  
+✨ Custom start date support  
+✨ Beginner-to-advanced progression  
+✨ Fully automated workflow using AI Agents  
+
+---
+
+# 🛠️ Tech Stack
+
+| Component | Technology |
+|------------|------------|
+| 🔄 Workflow Automation | n8n |
+| 🤖 AI Model | Google Gemini (gemini-2.0-flash) |
+| 🌐 Web Research | SerpAPI |
+| 📄 Documentation | Google Docs API |
+| 📅 Scheduling | Google Calendar API |
+| 🔗 API Integration | HTTP Request Node |
+
+---
+
+# 🏗️ Workflow Architecture
+
+```text
+Chat Trigger
+      ↓
+AI Agent
+ ├── Gemini Chat Model
+ ├── HTTP Request (SerpAPI)
+ ├── Google Docs (Create Document)
+ ├── Google Docs (Update Document)
+ └── Google Calendar (Create Event)
+```
+
+---
+
+# ⚙️ Workflow Explanation
+
+# 1️⃣ Chat Trigger
+
+The workflow starts using a **Chat Trigger Node**.
+
+## Purpose
+
 Allows users to interact with the AI Agent by providing a learning goal.
-Example Input
+
+## Example Input
+
+```text
 Create a 5-day learning plan for Python starting tomorrow
+```
 
-2️⃣ AI Agent
-The AI Agent is the core brain of the workflow.
-Responsibilities
+---
 
+# 2️⃣ AI Agent
 
-Understands the user's learning goal
+The AI Agent acts as the central brain of the workflow.
 
+## Responsibilities
 
-Creates a structured curriculum
+✅ Understands user learning goals  
+✅ Creates structured curriculum  
+✅ Determines topic progression  
+✅ Coordinates connected tools  
+✅ Automates decision-making  
 
+## Model Used
 
-Decides topic progression
+- Google Gemini Chat Model (`gemini-2.0-flash`)
 
+---
 
-Coordinates all connected tools
+# 3️⃣ SerpAPI Integration
 
+The workflow uses SerpAPI for automated web research.
 
-Model Used
-Google Gemini Chat Model (gemini-2.0-flash)
+## Research Capabilities
 
-3️⃣ SerpAPI Integration
-The workflow uses SerpAPI to search the internet for learning resources.
-Research Capabilities
+🔍 Searches YouTube tutorials  
+🔍 Finds blogs and articles  
+🔍 Retrieves official documentation  
+🔍 Collects structured learning resources  
 
+## Current Limitation
 
-Finds YouTube tutorials
+⚠️ The native SerpAPI Tool node in n8n may occasionally fail.
 
+## Workaround
 
-Searches blogs and articles
+Use:
+- HTTP Request Node
+- Imported SerpAPI cURL requests
 
+---
 
-Retrieves documentation links
+# 📄 Google Docs Integration
 
+The workflow automatically generates a Google Document containing the complete learning roadmap.
 
-Provides structured search results
+## Actions Performed
 
+### ✅ Create Document
 
-Current Limitation
-The native SerpAPI Tool node in n8n may fail due to existing issues.
-Workaround
-Use the HTTP Request Node with imported SerpAPI cURL requests.
+Creates a new Google Doc automatically.
 
-📄 Google Docs Integration
-The workflow automatically creates a Google Document containing the generated learning roadmap.
-Actions Performed
-Create Document
-Creates a new Google Doc.
-Update Document
+### ✅ Update Document
+
 Adds:
+- Day-wise topics
+- Learning objectives
+- Resource links
+- Study recommendations
 
+## Example Document Title
 
-Day-wise topics
-
-
-Learning objectives
-
-
-Resource links
-
-
-Study recommendations
-
-
-Example Document Title
+```text
 7-Day React Learning Path
+```
 
-📅 Google Calendar Integration
-The workflow schedules learning sessions directly into Google Calendar.
-Features
+---
 
+# 📅 Google Calendar Integration
 
-Creates one event per learning day
+The workflow automatically schedules study sessions into Google Calendar.
 
+## Features
 
-Automatically calculates dates
+✅ Creates one event per learning day  
+✅ Automatically calculates dates  
+✅ Supports:
+- Starting tomorrow
+- Starting next Monday
+- Custom dates
 
+---
 
-Supports:
+# 🔐 Google OAuth Setup
 
-
-Starting tomorrow
-
-
-Starting next Monday
-
-
-Custom dates
-
-
-
-
-
-🔐 Google OAuth Setup
 Before running the workflow, configure Google APIs.
-Required APIs
+
+## Required APIs
+
 Enable the following APIs in Google Cloud Console:
 
+✅ Google Docs API  
+✅ Google Drive API  
+✅ Google Calendar API  
 
-Google Docs API
+---
 
+# ⚙️ OAuth Setup Steps
 
-Google Drive API
+1️⃣ Create a Google Cloud Project  
+2️⃣ Enable required APIs  
+3️⃣ Configure OAuth Consent Screen  
+4️⃣ Create OAuth 2.0 Credentials  
+5️⃣ Add credentials inside n8n  
 
+---
 
-Google Calendar API
+# 🤖 AI Agent System Prompt
 
-
-OAuth Setup Steps
-
-
-Create a new Google Cloud Project
-
-
-Enable required APIs
-
-
-Configure OAuth Consent Screen
-
-
-Create OAuth 2.0 Credentials
-
-
-Add credentials inside n8n
-
-
-
-🤖 AI Agent System Prompt
 The AI Agent follows structured instructions to generate the learning plan.
-Main Responsibilities
-STEP 1: Plan Curriculum
 
+---
 
-Beginner → Advanced progression
+## STEP 1 — Plan Curriculum
 
+- Beginner → Advanced progression
+- Day-wise topic breakdown
 
-Day-wise breakdown
+---
 
+## STEP 2 — Determine Start Date
 
-STEP 2: Determine Start Date
+Supports:
+- Tomorrow
+- Next Monday
+- Custom dates
 
+Default:
+- Current date
 
-Tomorrow
+---
 
+## STEP 3 — Research Resources
 
-Next Monday
+Uses SerpAPI to collect:
+- Tutorials
+- Documentation
+- Articles
+- Videos
 
+---
 
-Custom date
+## STEP 4 — Generate Google Doc
 
+Creates and updates the Google Document with:
+- Curriculum
+- Learning objectives
+- Resources
+- Practice recommendations
 
-Default to current date
+---
 
+## STEP 5 — Schedule Calendar Events
 
-STEP 3: Research Resources
-Uses SerpAPI to collect learning materials.
-STEP 4: Generate Google Doc
-Creates and updates the document with complete learning content.
-STEP 5: Schedule Calendar Events
-Creates daily study events automatically.
+Automatically creates daily study events.
 
-📂 Example Use Case
-User Prompt
+---
+
+# 📂 Example Use Case
+
+## User Prompt
+
+```text
 Create a 10-day learning plan for Machine Learning starting next Monday
-Workflow Output
-Google Doc Includes
+```
 
+---
 
-Daily topics
+# 📄 Workflow Output
 
+## Google Doc Includes
 
-Recommended resources
+✅ Daily topics  
+✅ Recommended resources  
+✅ Practice tasks  
+✅ Learning roadmap  
 
+---
 
-Practice tasks
+## Google Calendar Includes
 
+✅ 10 scheduled study sessions  
+✅ Automatically assigned dates  
 
-Learning roadmap
+---
 
+# 🧩 n8n Nodes Used
 
-Google Calendar Includes
+| Node | Purpose |
+|------|----------|
+| Chat Trigger | User Interaction |
+| AI Agent | Workflow Orchestration |
+| Gemini Chat Model | AI Reasoning |
+| HTTP Request | SerpAPI Integration |
+| Google Docs | Create/Update Documents |
+| Google Calendar | Schedule Events |
 
+---
 
-10 scheduled study sessions
+# 📈 Benefits of This Workflow
 
+🚀 Saves planning time  
+🚀 Automates repetitive tasks  
+🚀 Creates structured learning journeys  
+🚀 Keeps study schedules organized  
+🚀 Enhances productivity with AI automation  
 
-Automatically assigned dates
+---
 
+# 🔮 Future Improvements
 
+✅ Email notifications  
+✅ Progress tracking  
+✅ Automatic quiz generation  
+✅ Notion integration  
+✅ Multilingual learning plans  
+✅ PDF export support  
+✅ Personalized revision schedules  
 
-🧩 n8n Nodes Used
-NodePurposeChat TriggerUser interactionAI AgentWorkflow orchestrationGoogle Gemini Chat ModelAI reasoningHTTP RequestSerpAPI integrationGoogle DocsCreate/update documentsGoogle CalendarSchedule events
+---
 
-📈 Benefits of This Workflow
+# 🧪 Sample Prompt Ideas
 
-
-Saves planning time
-
-
-Automates repetitive tasks
-
-
-Creates structured learning journeys
-
-
-Keeps study schedules organized
-
-
-Enhances productivity with AI automation
-
-
-
-🔮 Future Improvements
-
-
-Add email notifications
-
-
-Include progress tracking
-
-
-Generate quizzes automatically
-
-
-Add Notion integration
-
-
-Support multilingual learning plans
-
-
-
-🧪 Sample Prompt Ideas
+```text
 Create a 14-day learning path for Data Structures
-Create a beginner-friendly AI roadmap starting tomorrow
-Plan a 30-day Full Stack Development learning schedule
+```
 
-📚 Learning Outcomes
+```text
+Create a beginner-friendly AI roadmap starting tomorrow
+```
+
+```text
+Plan a 30-day Full Stack Development learning schedule
+```
+
+---
+
+# 📚 Learning Outcomes
+
 By building this project, you will learn:
 
+✅ AI Agent orchestration in n8n  
+✅ Google Gemini integration  
+✅ API integrations using HTTP Request Nodes  
+✅ Google Docs automation  
+✅ Google Calendar automation  
+✅ Prompt engineering for AI workflows  
+✅ Workflow automation design  
 
-AI Agent orchestration in n8n
+---
 
+# 🖼️ Workflow Flow Diagram
 
-Google Gemini integration
+```text
+User Prompt
+     ↓
+Chat Trigger
+     ↓
+AI Agent (Gemini)
+     ↓
+Research Resources (SerpAPI)
+     ↓
+Generate Learning Curriculum
+     ↓
+Create Google Document
+     ↓
+Schedule Calendar Events
+     ↓
+Final Learning Roadmap
+```
 
+---
 
-API integrations using HTTP Request nodes
+# 🚀 Installation & Setup
 
+## Step 1 — Install n8n
 
-Google Docs automation
+```bash
+npm install n8n -g
+```
 
+---
 
-Google Calendar automation
+## Step 2 — Start n8n
 
+```bash
+n8n start
+```
 
-Prompt engineering for AI workflows
+---
 
+## Step 3 — Configure Credentials
 
+Add:
+- Google OAuth Credentials
+- Gemini API Key
+- SerpAPI Key
 
-🏁 Conclusion
-This project demonstrates how AI Agents can automate personalized education planning using modern AI models, APIs, and workflow automation tools.
-The Learning Path Generator transforms a simple learning goal into a complete actionable roadmap with resources, documentation, and scheduled learning sessions — fully automated using n8n.
+---
+
+## Step 4 — Import Workflow
+
+Import:
+```text
+workflow.json
+```
+
+inside n8n.
+
+---
+
+# 📸 Applications
+
+🎓 Personalized Learning Systems  
+🏫 Educational Automation  
+📚 AI Study Assistants  
+🧠 Smart Learning Platforms  
+📅 Productivity Automation  
+🤖 AI Workflow Automation  
+
+---
+
+# ⚠️ Limitations
+
+⚠️ Requires Google OAuth setup  
+⚠️ SerpAPI free tier limitations  
+⚠️ AI-generated resources may require verification  
+⚠️ Calendar scheduling depends on timezone configuration  
+
+---
+
+# 👨‍💻 Author
+
+Developed with ❤️ using n8n, Gemini AI, Google APIs, and Workflow Automation
+
+---
+
+# 🌟 Show Your Support
+
+If you like this project:
+
+⭐ Star the repository  
+🍴 Fork the project  
+📢 Share with others  
+
+---
+
+# 📚 Useful Resources
+
+- [n8n Official Website](https://n8n.io?utm_source=chatgpt.com)
+- [Google Gemini API Documentation](https://ai.google.dev?utm_source=chatgpt.com)
+- [SerpAPI Official Website](https://serpapi.com?utm_source=chatgpt.com)
+- [Google Docs API Documentation](https://developers.google.com/docs/api?utm_source=chatgpt.com)
+- [Google Calendar API Documentation](https://developers.google.com/calendar/api?utm_source=chatgpt.com)
+
+---
+
+# 🚀 AI + Automation + Learning = Smart Education Systems
+
+</div>
